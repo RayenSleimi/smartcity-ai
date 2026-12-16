@@ -17,9 +17,19 @@
 | How many people were injured or killed? | [Safety](powerbi/portfolio/previews/safety.png) | 3,556 people injured and 16 killed across 6,482 reported crashes |
 | What happens if trip demand rises 10%? | [Scenario](powerbi/portfolio/previews/scenario.png) | 3,691,612 simulated trips at a constant average amount per trip |
 
-The scenario scales observed demand by a selected percentage. Predictive modeling is the next project phase.
+The scenario scales observed demand by a selected percentage. For a separate estimate based on recent trip counts, see the [one-hour demand forecast](docs/taxi_forecasting.md).
 
 **Traffic coverage is limited.** The [traffic page](powerbi/portfolio/previews/traffic.png) covers 5,000 observations across 122 road links from 00:03 to 03:23 on January 1. These readings cannot support month-wide congestion estimates. Zero-speed readings remain visible for review.
+
+## Forecasting hourly pickups
+
+**Ridge regression reduced mean absolute error by 32.4%** compared with using the same hour one week earlier. Across 168 one-hour forecasts on January 25–31, 2025, the model missed by 403 trips per hour on average. The weekly baseline missed by 596.
+
+[![Hourly taxi pickups, forecasts and errors for January 25–31](assets/charts/step09_hourly_forecast.png)](docs/taxi_forecasting.md)
+
+The [forecast notebook](notebooks/04_taxi_demand_forecasting.ipynb) compares Ridge and Extra Trees on a validation week before testing the selected model on the final week. Each prediction assumes the previous hour’s pickup count has arrived. The result covers a single test week. Longer-term performance remains untested.
+
+[Experiment and limitations](docs/taxi_forecasting.md) · [Hourly counts](data/sample/taxi_hourly_2025_01.csv) · [Test predictions](results/hourly_predictions.csv) · [Test metrics](results/test_metrics.csv)
 
 ## From source files to Power BI
 
@@ -40,9 +50,10 @@ The [Power BI model](powerbi/portfolio/model.md) uses separate pickup and drop-o
 2. Follow the [Bronze](docs/bronze_layer.md), [Silver](docs/silver_layer.md) and [Gold](docs/gold_layer.md) guides in order. Compare the results with the [Silver](assets/screenshots/step05_silver_quality.png) and [Gold](assets/screenshots/step06_gold_quality.png) validation screenshots.
 3. Follow the [Power BI setup instructions](powerbi/README.md#refresh-the-power-bi-template). Set the two connection parameters in a local copy, authenticate and refresh. Use Ctrl+click on the navigation bar in Desktop.
 4. Run the [DAX checks](powerbi/portfolio/Checks.dax) and compare the results with the January snapshot.
+5. Import the [forecast notebook](notebooks/04_taxi_demand_forecasting.ipynb) into Databricks and run all cells against the Gold table. For local execution, use Jupyter with the bundled [hourly CSV](data/sample/taxi_hourly_2025_01.csv). See the [experiment guide](docs/taxi_forecasting.md#run-the-experiment) for the reference environment.
 
 ## Roadmap
 
-- **Complete** · Databricks ingestion, cleaning, dimensional modeling, report validation checks, seven interactive pages and a demand scenario simulator.
-- **Next** · Forecast hourly taxi pickups. Compare predictions with the same hour one week earlier on a chronological holdout. Extend the data beyond January before assessing seasonal performance.
-- **Later** · Expand the traffic history for slowdown detection and historical playback.
+- **Complete** · Databricks ingestion, cleaning, dimensional modeling, seven Power BI pages, a demand scenario simulator and a one-hour taxi demand forecast.
+- **Next** · Expand the traffic history for slowdown detection and historical playback.
+- **Further validation** · Test taxi forecasts across more months and simulate realistic delays in the arrival of hourly counts.
