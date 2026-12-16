@@ -1,0 +1,1653 @@
+{
+  "name": "SmartCity_AI",
+  "compatibilityLevel": 1601,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "tables": [
+      {
+        "name": "dim_borough",
+        "columns": [
+          {
+            "name": "borough_key",
+            "dataType": "int64",
+            "sourceColumn": "borough_key",
+            "summarizeBy": "none",
+            "lineageTag": "0b036d39-f2a6-4584-8170-3289deb1c95c",
+            "isHidden": true
+          },
+          {
+            "name": "borough_name",
+            "dataType": "string",
+            "sourceColumn": "borough_name",
+            "summarizeBy": "none",
+            "lineageTag": "9a8f1f19-03de-499d-b43a-70f1402098ef"
+          },
+          {
+            "name": "is_nyc_borough",
+            "dataType": "boolean",
+            "sourceColumn": "is_nyc_borough",
+            "summarizeBy": "none",
+            "lineageTag": "d7e631f8-bae8-4764-85f5-e6b41337b379"
+          }
+        ],
+        "lineageTag": "039937d5-accb-44be-8822-7e399d61fa67",
+        "partitions": [
+          {
+            "name": "dim_borough",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    dim_borough_Table = smartcity_gold_Schema{[Name=\"dim_borough\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    dim_borough_Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "bb9cab9d-2708-4385-b55d-c27ca456f786",
+            "isHidden": true
+          },
+          {
+            "name": "full_date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "lineageTag": "75919c79-e3f3-4496-bc90-68f8c424c044",
+            "formatString": "dd MMM yyyy",
+            "isKey": true,
+            "isUnique": true,
+            "isNullable": false,
+            "annotations": [
+              {
+                "name": "UnderlyingDateTimeDataType",
+                "value": "Date"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "lineageTag": "a9b04c21-5d7e-498b-abc1-63213d114b70"
+          },
+          {
+            "name": "quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none",
+            "lineageTag": "11064008-ffed-4041-afc5-e2ecc7241b72"
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none",
+            "lineageTag": "c0453d44-8947-40d0-b349-82cbaeed1283"
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "lineageTag": "4db41f66-a29d-4641-9a38-89dd7e44cb9a",
+            "sortByColumn": "month_number"
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "summarizeBy": "none",
+            "lineageTag": "4385257b-8b2a-4333-973d-a4502266461c"
+          },
+          {
+            "name": "week_of_year",
+            "dataType": "int64",
+            "sourceColumn": "week_of_year",
+            "summarizeBy": "none",
+            "lineageTag": "b798c41c-ca1b-427a-b490-4e8ce614d339"
+          },
+          {
+            "name": "day_of_month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "none",
+            "lineageTag": "1029cc8a-9313-49a6-8108-85d43062e0af"
+          },
+          {
+            "name": "day_name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none",
+            "lineageTag": "bfcc5390-40f4-440c-b0ee-b230e68cefa4",
+            "sortByColumn": "day_of_week"
+          },
+          {
+            "name": "day_of_week",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week",
+            "summarizeBy": "none",
+            "lineageTag": "0dfefb00-8f8a-47fb-99e8-32c115adc8be"
+          },
+          {
+            "name": "is_weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none",
+            "lineageTag": "01408391-9fd9-4cb7-becc-1477d53769a1"
+          }
+        ],
+        "lineageTag": "45569163-1a29-45cf-a64d-8d2670121368",
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    dim_date_Table = smartcity_gold_Schema{[Name=\"dim_date\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    dim_date_Table"
+              ]
+            }
+          }
+        ],
+        "dataCategory": "Time"
+      },
+      {
+        "name": "dim_road_link",
+        "columns": [
+          {
+            "name": "road_link_key",
+            "dataType": "string",
+            "sourceColumn": "road_link_key",
+            "summarizeBy": "none",
+            "lineageTag": "5a28e71b-2ec2-47de-9497-963cde33885a",
+            "isHidden": true
+          },
+          {
+            "name": "road_link_name",
+            "dataType": "string",
+            "sourceColumn": "road_link_name",
+            "summarizeBy": "none",
+            "lineageTag": "f25cc6a9-0b2b-4356-9374-5a535768418e"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none",
+            "lineageTag": "a04ca087-d25b-4615-9286-8c562c553180"
+          },
+          {
+            "name": "road_owner",
+            "dataType": "string",
+            "sourceColumn": "road_owner",
+            "summarizeBy": "none",
+            "lineageTag": "b0d2bb79-d9b4-4607-9e27-a3b45ae185c3"
+          }
+        ],
+        "lineageTag": "496915d2-881f-4471-a94a-eaf498965250",
+        "partitions": [
+          {
+            "name": "dim_road_link",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    dim_road_link_Table = smartcity_gold_Schema{[Name=\"dim_road_link\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    dim_road_link_Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_time",
+        "columns": [
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key",
+            "summarizeBy": "none",
+            "lineageTag": "ff12d0e4-5595-4e77-8f66-b0e2f48c3072",
+            "isHidden": true
+          },
+          {
+            "name": "hour",
+            "dataType": "int64",
+            "sourceColumn": "hour",
+            "summarizeBy": "none",
+            "lineageTag": "ee72b467-a83f-4259-b3e3-0a7ea2ee76ba"
+          },
+          {
+            "name": "hour_label",
+            "dataType": "string",
+            "sourceColumn": "hour_label",
+            "summarizeBy": "none",
+            "lineageTag": "8970314d-e605-4752-be98-ac0173090e1b",
+            "sortByColumn": "hour"
+          },
+          {
+            "name": "time_period",
+            "dataType": "string",
+            "sourceColumn": "time_period",
+            "summarizeBy": "none",
+            "lineageTag": "c946e341-5a88-4840-a4e6-24881f42790c"
+          },
+          {
+            "name": "peak_period",
+            "dataType": "string",
+            "sourceColumn": "peak_period",
+            "summarizeBy": "none",
+            "lineageTag": "0fd2b722-e9a9-4b6e-851c-daad1110cf5e"
+          },
+          {
+            "name": "is_peak_hour",
+            "dataType": "boolean",
+            "sourceColumn": "is_peak_hour",
+            "summarizeBy": "none",
+            "lineageTag": "e5131cef-4ff6-41ad-a1d9-c3f1e46d4562"
+          }
+        ],
+        "lineageTag": "a6a98753-2f90-4675-af1f-8117510c6088",
+        "partitions": [
+          {
+            "name": "dim_time",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    dim_time_Table = smartcity_gold_Schema{[Name=\"dim_time\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    dim_time_Table"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_pickup_zone",
+        "columns": [
+          {
+            "name": "zone_key",
+            "dataType": "int64",
+            "sourceColumn": "zone_key",
+            "summarizeBy": "none",
+            "lineageTag": "ec530220-4eeb-408a-b8a4-3bc9b28c8910",
+            "isHidden": true
+          },
+          {
+            "name": "zone_name",
+            "dataType": "string",
+            "sourceColumn": "zone_name",
+            "summarizeBy": "none",
+            "lineageTag": "fba21fc6-804e-4111-971f-7e84a5c9fc7c"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none",
+            "lineageTag": "19f21285-afcc-4417-a8b1-b0962b902d91"
+          },
+          {
+            "name": "service_zone",
+            "dataType": "string",
+            "sourceColumn": "service_zone",
+            "summarizeBy": "none",
+            "lineageTag": "54251a0d-caaf-4f1c-97f6-aea71b91d584"
+          },
+          {
+            "name": "is_special_zone",
+            "dataType": "boolean",
+            "sourceColumn": "is_special_zone",
+            "summarizeBy": "none",
+            "lineageTag": "882b3496-c88c-4e84-9b0a-5c194223f964"
+          },
+          {
+            "name": "Zone label",
+            "sourceColumn": "Zone label",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "b6ce1970-6262-4fb4-8d9e-63045024cca0",
+        "partitions": [
+          {
+            "name": "dim_pickup_zone",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Zones = (let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    dim_zone_Table = smartcity_gold_Schema{[Name=\"dim_zone\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    dim_zone_Table),",
+                "    Label = Table.AddColumn(Zones, \"Zone label\", each [zone_name] & \"  ·  \" & Text.PadStart(Text.From([zone_key]), 3, \"0\"), type text)",
+                "in",
+                "    Label"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_collisions",
+        "columns": [
+          {
+            "name": "collision_id",
+            "dataType": "string",
+            "sourceColumn": "collision_id",
+            "summarizeBy": "none",
+            "lineageTag": "6bf0dc50-2cf9-41f3-8b6b-97b6f83f296c"
+          },
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "5b7c605a-b92f-4b2b-afb0-5286ccbdf237",
+            "isHidden": true
+          },
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key",
+            "summarizeBy": "none",
+            "lineageTag": "1c6c20bf-1da7-4664-806b-157ae0999f34",
+            "isHidden": true
+          },
+          {
+            "name": "borough_key",
+            "dataType": "int64",
+            "sourceColumn": "borough_key",
+            "summarizeBy": "none",
+            "lineageTag": "ef5a726c-dccb-4d9a-9c9d-219de9fc9603",
+            "isHidden": true
+          },
+          {
+            "name": "latitude",
+            "dataType": "double",
+            "sourceColumn": "latitude",
+            "summarizeBy": "none",
+            "lineageTag": "ff6de380-7d88-4604-bd3a-7d7fbf17e8a4",
+            "dataCategory": "Latitude"
+          },
+          {
+            "name": "longitude",
+            "dataType": "double",
+            "sourceColumn": "longitude",
+            "summarizeBy": "none",
+            "lineageTag": "ef2b4122-1603-4aab-b1c8-35eb3ae6eb69",
+            "dataCategory": "Longitude"
+          },
+          {
+            "name": "is_mappable",
+            "dataType": "boolean",
+            "sourceColumn": "is_mappable",
+            "summarizeBy": "none",
+            "lineageTag": "5a1e4637-63bf-4352-acc6-8cb92f4d2e42"
+          },
+          {
+            "name": "persons_injured",
+            "dataType": "int64",
+            "sourceColumn": "persons_injured",
+            "summarizeBy": "none",
+            "lineageTag": "f34226d4-bcb0-4fcb-8acf-718ad4316a2a"
+          },
+          {
+            "name": "persons_killed",
+            "dataType": "int64",
+            "sourceColumn": "persons_killed",
+            "summarizeBy": "none",
+            "lineageTag": "df9695fd-1185-4864-b736-b694b3b4cc76"
+          },
+          {
+            "name": "pedestrians_injured",
+            "dataType": "int64",
+            "sourceColumn": "pedestrians_injured",
+            "summarizeBy": "none",
+            "lineageTag": "0b258dc7-7ba8-4384-9aa5-8a04a209bf58"
+          },
+          {
+            "name": "cyclists_injured",
+            "dataType": "int64",
+            "sourceColumn": "cyclists_injured",
+            "summarizeBy": "none",
+            "lineageTag": "6028a721-d8c1-4c9f-9806-438615a1fb9a"
+          },
+          {
+            "name": "motorists_injured",
+            "dataType": "int64",
+            "sourceColumn": "motorists_injured",
+            "summarizeBy": "none",
+            "lineageTag": "ed72229a-0ac6-4594-adfd-a172f5ab4369"
+          },
+          {
+            "name": "has_injuries",
+            "dataType": "boolean",
+            "sourceColumn": "has_injuries",
+            "summarizeBy": "none",
+            "lineageTag": "ef3bb6cb-2a19-4085-8951-21a03a93d451"
+          },
+          {
+            "name": "has_fatalities",
+            "dataType": "boolean",
+            "sourceColumn": "has_fatalities",
+            "summarizeBy": "none",
+            "lineageTag": "6e09d75a-6d6e-4fe3-a9fd-29b484279bea"
+          },
+          {
+            "name": "collision_count",
+            "dataType": "int64",
+            "sourceColumn": "collision_count",
+            "summarizeBy": "none",
+            "lineageTag": "b9fa28ff-1ad5-4c26-92d7-f61773d1bfbd",
+            "isHidden": true
+          }
+        ],
+        "lineageTag": "90c6c8ff-0517-4868-869f-d09a5a466cc4",
+        "partitions": [
+          {
+            "name": "fact_collisions",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    fact_collisions_Table = smartcity_gold_Schema{[Name=\"fact_collisions\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    fact_collisions_Table"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Crashes",
+            "expression": "SUM(fact_collisions[collision_count])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Crashes",
+            "lineageTag": "cf219dd1-e405-52e6-bb63-000650e22652"
+          },
+          {
+            "name": "People injured",
+            "expression": "SUM(fact_collisions[persons_injured])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "People injured",
+            "lineageTag": "6194bb29-7fca-56d8-b9d8-9fdd578b8ba4"
+          },
+          {
+            "name": "People killed",
+            "expression": "SUM(fact_collisions[persons_killed])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "People killed",
+            "lineageTag": "2c70164a-604a-5c76-8364-802c04462f9e"
+          },
+          {
+            "name": "Pedestrians injured",
+            "expression": "SUM(fact_collisions[pedestrians_injured])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Pedestrians injured",
+            "lineageTag": "e524615c-2c82-56d7-a7ce-d73110e4289f"
+          },
+          {
+            "name": "Cyclists injured",
+            "expression": "SUM(fact_collisions[cyclists_injured])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Cyclists injured",
+            "lineageTag": "adc1602b-af50-5824-ba37-b5b3a74eee4e"
+          },
+          {
+            "name": "Motorists injured",
+            "expression": "SUM(fact_collisions[motorists_injured])",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Motorists injured",
+            "lineageTag": "d4ee4a5c-f972-5a41-8ce2-142f93bdd2c5"
+          },
+          {
+            "name": "Mappable crashes",
+            "expression": "CALCULATE([Crashes], KEEPFILTERS(fact_collisions[is_mappable] = TRUE())) + 0",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Mappable crashes",
+            "lineageTag": "6db93461-dbc9-5cc8-aa92-aa10239fba6a"
+          },
+          {
+            "name": "Injury crashes",
+            "expression": "CALCULATE([Crashes], KEEPFILTERS(fact_collisions[has_injuries] = TRUE())) + 0",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Injury crashes",
+            "lineageTag": "60a70628-5c7b-5c80-937c-f555536b4ff5"
+          },
+          {
+            "name": "Fatal crashes",
+            "expression": "CALCULATE([Crashes], KEEPFILTERS(fact_collisions[has_fatalities] = TRUE())) + 0",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Fatal crashes",
+            "lineageTag": "6e60e2cb-b2a8-5d0b-a7fe-c528a13ecf1e"
+          },
+          {
+            "name": "Injury crash share",
+            "expression": "DIVIDE([Injury crashes], [Crashes])",
+            "formatString": "0.00%",
+            "displayFolder": "03   Road safety",
+            "description": "Injury crash share",
+            "lineageTag": "c7bb150e-bbd1-5bf7-a02a-6cbebf140072"
+          },
+          {
+            "name": "Mappable share",
+            "expression": "DIVIDE([Mappable crashes], [Crashes])",
+            "formatString": "0.00%",
+            "displayFolder": "03   Road safety",
+            "description": "Mappable share",
+            "lineageTag": "56027628-ca36-50b2-9cc5-ffe7f66120a4"
+          },
+          {
+            "name": "Unknown borough crashes",
+            "expression": "CALCULATE([Crashes], KEEPFILTERS(dim_borough[borough_key] = 0)) + 0",
+            "formatString": "#,0",
+            "displayFolder": "03   Road safety",
+            "description": "Unknown borough crashes",
+            "lineageTag": "18ed1730-80d0-54da-917b-ac688a5c80da"
+          },
+          {
+            "name": "Injured per 100 crashes",
+            "expression": "DIVIDE([People injured] * 100, [Crashes])",
+            "formatString": "#,0.00",
+            "displayFolder": "03   Road safety",
+            "description": "Injured per 100 crashes",
+            "lineageTag": "db77e450-a2c9-5c3c-9bb4-a22232a2dba7"
+          },
+          {
+            "name": "Detail 1-3",
+            "expression": "IF(ISBLANK([Mappable share]), \"—\", FORMAT([Mappable share], \"0.0%\") & \" mappable\")",
+            "displayFolder": "07   Card details",
+            "description": "mappable",
+            "lineageTag": "e15acbe0-cddf-584c-9e2e-803cfda7be26",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 1-4",
+            "expression": "IF(ISBLANK([Pedestrians injured]), \"—\", FORMAT([Pedestrians injured], \"#,0\") & \" pedestrians injured\")",
+            "displayFolder": "07   Card details",
+            "description": "pedestrians injured",
+            "lineageTag": "d34ae1ff-9455-53c7-8987-f5d66c3faea8",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 4-1",
+            "expression": "IF(ISBLANK([Unknown borough crashes]), \"—\", FORMAT([Unknown borough crashes], \"#,0\") & \" unknown borough\")",
+            "displayFolder": "07   Card details",
+            "description": "unknown borough",
+            "lineageTag": "cd1e5344-448a-5d2d-b09a-db6a4fef37c4",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 4-2",
+            "expression": "IF(ISBLANK([Cyclists injured]), \"—\", FORMAT([Cyclists injured], \"#,0\") & \" cyclists injured\")",
+            "displayFolder": "07   Card details",
+            "description": "cyclists injured",
+            "lineageTag": "3344af15-82f8-5da7-9e1f-88c995bc8f9c",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 4-3",
+            "expression": "IF(ISBLANK([Fatal crashes]), \"—\", FORMAT([Fatal crashes], \"#,0\") & \" fatal crashes\")",
+            "displayFolder": "07   Card details",
+            "description": "fatal crashes",
+            "lineageTag": "750971eb-f2bf-5533-89ec-8535cca75032",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 4-4",
+            "expression": "IF(ISBLANK([Injury crashes]), \"—\", FORMAT([Injury crashes], \"#,0\") & \" injury crashes\")",
+            "displayFolder": "07   Card details",
+            "description": "injury crashes",
+            "lineageTag": "7b49bbed-61b8-504a-999c-3bb727c3a6ff",
+            "isHidden": true
+          }
+        ]
+      },
+      {
+        "name": "fact_taxi_trips",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "0c5d29f3-4903-4499-b9be-9c6209deca52",
+            "isHidden": true
+          },
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key",
+            "summarizeBy": "none",
+            "lineageTag": "ddbb462b-8b34-4d98-a5ce-c7c8ad798a78",
+            "isHidden": true
+          },
+          {
+            "name": "pickup_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "pickup_zone_key",
+            "summarizeBy": "none",
+            "lineageTag": "cb4fd0c5-720d-49c7-9fd3-9afdb8a9da79",
+            "isHidden": true
+          },
+          {
+            "name": "dropoff_zone_key",
+            "dataType": "int64",
+            "sourceColumn": "dropoff_zone_key",
+            "summarizeBy": "none",
+            "lineageTag": "dc0034d5-8665-4b11-b45f-8443c3ed3639",
+            "isHidden": true
+          },
+          {
+            "name": "passenger_count",
+            "dataType": "int64",
+            "sourceColumn": "passenger_count",
+            "summarizeBy": "none",
+            "lineageTag": "f99a4a25-c07a-4861-a4e4-4ed18c2db81f"
+          },
+          {
+            "name": "distance_miles",
+            "dataType": "double",
+            "sourceColumn": "distance_miles",
+            "summarizeBy": "none",
+            "lineageTag": "b853c00f-f2a3-410d-aa64-3bd3674f1016"
+          },
+          {
+            "name": "duration_minutes",
+            "dataType": "double",
+            "sourceColumn": "duration_minutes",
+            "summarizeBy": "none",
+            "lineageTag": "72565c7a-141b-4baf-bc7c-bc9b0076f432"
+          },
+          {
+            "name": "fare_amount",
+            "dataType": "double",
+            "sourceColumn": "fare_amount",
+            "summarizeBy": "none",
+            "lineageTag": "5eb43e8c-a3a5-43fa-8ad8-eb7f0c2624d8"
+          },
+          {
+            "name": "tip_amount",
+            "dataType": "double",
+            "sourceColumn": "tip_amount",
+            "summarizeBy": "none",
+            "lineageTag": "f2c2e201-4ba6-4d0f-a15f-3353e93c3e25"
+          },
+          {
+            "name": "total_amount",
+            "dataType": "double",
+            "sourceColumn": "total_amount",
+            "summarizeBy": "none",
+            "lineageTag": "8fb315d7-b703-43a7-8c7d-1e948bb0e837"
+          },
+          {
+            "name": "trip_count",
+            "dataType": "int64",
+            "sourceColumn": "trip_count",
+            "summarizeBy": "none",
+            "lineageTag": "40b6042b-0cc1-4607-9b3d-0021fa2b9d09",
+            "isHidden": true
+          }
+        ],
+        "lineageTag": "25bec851-9edc-4a29-9b9b-9dcccb9abb33",
+        "partitions": [
+          {
+            "name": "fact_taxi_trips",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    fact_taxi_trips_Table = smartcity_gold_Schema{[Name=\"fact_taxi_trips\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    fact_taxi_trips_Table"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Trips",
+            "expression": "SUM(fact_taxi_trips[trip_count])",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Trips",
+            "lineageTag": "20355f5d-2c17-56a1-bcc8-c275eb786764"
+          },
+          {
+            "name": "Trip amount",
+            "expression": "SUM(fact_taxi_trips[total_amount])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Signed total of recorded amounts including zero and negative entries, in USD.",
+            "lineageTag": "4ad92bac-063e-5679-91e3-244281519eaf"
+          },
+          {
+            "name": "Fares",
+            "expression": "SUM(fact_taxi_trips[fare_amount])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Fares",
+            "lineageTag": "a0421fc3-2b0d-5d15-bc50-f851b7bc6596"
+          },
+          {
+            "name": "Tips",
+            "expression": "SUM(fact_taxi_trips[tip_amount])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Tips",
+            "lineageTag": "dbf96af7-a844-53bf-8d96-54e2eb9a41f1"
+          },
+          {
+            "name": "Mean amount",
+            "expression": "DIVIDE([Trip amount], [Trips])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Mean amount",
+            "lineageTag": "86600437-f262-5029-b2a6-13a6641044af"
+          },
+          {
+            "name": "Mean fare",
+            "expression": "DIVIDE([Fares], [Trips])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Mean fare",
+            "lineageTag": "682c5f8c-10af-5237-a1b5-3cee0c6e2338"
+          },
+          {
+            "name": "Mean tip",
+            "expression": "DIVIDE([Tips], [Trips])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "01   Trips",
+            "description": "Mean tip",
+            "lineageTag": "3b0cd283-a60a-5fe8-b474-f090ffa0dd17"
+          },
+          {
+            "name": "Trip miles",
+            "expression": "SUM(fact_taxi_trips[distance_miles])",
+            "formatString": "#,0.00",
+            "displayFolder": "01   Trips",
+            "description": "Trip miles",
+            "lineageTag": "510e6eec-7059-5cc7-93f9-7ac318a68464"
+          },
+          {
+            "name": "Mean miles",
+            "expression": "DIVIDE([Trip miles], [Trips])",
+            "formatString": "#,0.00",
+            "displayFolder": "01   Trips",
+            "description": "Mean miles",
+            "lineageTag": "90ea4726-3004-5fcd-9fb8-2fc1eaecf8a7"
+          },
+          {
+            "name": "Mean minutes",
+            "expression": "AVERAGE(fact_taxi_trips[duration_minutes])",
+            "formatString": "#,0.00",
+            "displayFolder": "01   Trips",
+            "description": "Mean minutes",
+            "lineageTag": "38fc58a6-2ed8-5387-af74-bfa90fb07948"
+          },
+          {
+            "name": "Pickup zones",
+            "expression": "DISTINCTCOUNT(fact_taxi_trips[pickup_zone_key])",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Pickup zones",
+            "lineageTag": "40189da2-84d7-54d5-bca6-74066219b80d"
+          },
+          {
+            "name": "Dropoff zones",
+            "expression": "DISTINCTCOUNT(fact_taxi_trips[dropoff_zone_key])",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Dropoff zones",
+            "lineageTag": "846b25e0-7292-5bf7-aed0-4fc1d02e7d84"
+          },
+          {
+            "name": "Taxi days",
+            "expression": "DISTINCTCOUNT(fact_taxi_trips[date_key])",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Taxi days",
+            "lineageTag": "d6f069fa-ab32-58cc-a87d-37d76d8bd42a"
+          },
+          {
+            "name": "Trips per active day",
+            "expression": "DIVIDE([Trips], [Taxi days])",
+            "formatString": "#,0.00",
+            "displayFolder": "01   Trips",
+            "description": "Trips per active day",
+            "lineageTag": "306c73a0-46e0-5474-bdaa-4f35b82c1ace"
+          },
+          {
+            "name": "Peak trips",
+            "expression": "CALCULATE([Trips], KEEPFILTERS(dim_time[is_peak_hour] = TRUE())) + 0",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Peak trips",
+            "lineageTag": "08890fff-c369-5baf-bf69-ac53cb62eb73"
+          },
+          {
+            "name": "Peak share",
+            "expression": "DIVIDE([Peak trips], [Trips])",
+            "formatString": "0.00%",
+            "displayFolder": "01   Trips",
+            "description": "Peak share",
+            "lineageTag": "57b68b9d-9e10-5319-aaf7-324417001246"
+          },
+          {
+            "name": "Reported passengers",
+            "expression": "SUM(fact_taxi_trips[passenger_count])",
+            "formatString": "#,0",
+            "displayFolder": "02   Data quality",
+            "description": "Excludes trips with unknown passenger counts.",
+            "lineageTag": "ed41e95a-aba2-5578-913f-f5cc26f640ff"
+          },
+          {
+            "name": "Missing passenger counts",
+            "expression": "COUNTBLANK(fact_taxi_trips[passenger_count]) + 0",
+            "formatString": "#,0",
+            "displayFolder": "02   Data quality",
+            "description": "Missing passenger counts",
+            "lineageTag": "82e42475-6c8e-532f-9b55-e5e9af51c794"
+          },
+          {
+            "name": "Passenger completeness",
+            "expression": "DIVIDE([Trips] - [Missing passenger counts], [Trips])",
+            "formatString": "0.00%",
+            "displayFolder": "02   Data quality",
+            "description": "Passenger completeness",
+            "lineageTag": "82b475ef-d923-5785-a507-1c82d0923130"
+          },
+          {
+            "name": "Negative amounts",
+            "expression": "CALCULATE([Trips], KEEPFILTERS(fact_taxi_trips[total_amount] < 0)) + 0",
+            "formatString": "#,0",
+            "displayFolder": "02   Data quality",
+            "description": "Negative amounts",
+            "lineageTag": "e6cf8827-2467-5f15-81a4-088b7bd5202e"
+          },
+          {
+            "name": "Zero amounts",
+            "expression": "CALCULATE([Trips], KEEPFILTERS(fact_taxi_trips[total_amount] == 0)) + 0",
+            "formatString": "#,0",
+            "displayFolder": "02   Data quality",
+            "description": "Zero amounts",
+            "lineageTag": "ca2213bb-02eb-529b-9678-6e42f67f5899"
+          },
+          {
+            "name": "Zone pairs",
+            "expression": "COUNTROWS(SUMMARIZE(fact_taxi_trips, fact_taxi_trips[pickup_zone_key], fact_taxi_trips[dropoff_zone_key]))",
+            "formatString": "#,0",
+            "displayFolder": "01   Trips",
+            "description": "Zone pairs",
+            "lineageTag": "af23b25c-c584-5d59-b383-ce8169cc728e"
+          },
+          {
+            "name": "Detail 1-1",
+            "expression": "IF(ISBLANK([Taxi days]), \"—\", FORMAT([Taxi days], \"#,0\") & \" active days\")",
+            "displayFolder": "07   Card details",
+            "description": "active days",
+            "lineageTag": "514318be-fbb6-58f8-b014-97ed7a7d16ca",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 1-2",
+            "expression": "IF(ISBLANK([Mean amount]), \"—\", FORMAT([Mean amount], \"$#,0.00\") & \" per trip\")",
+            "displayFolder": "07   Card details",
+            "description": "per trip",
+            "lineageTag": "4a74b60a-8b81-5aff-88d8-6b5087200a30",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 2-1",
+            "expression": "IF(ISBLANK([Peak share]), \"—\", FORMAT([Peak share], \"0.0%\") & \" in peak hours\")",
+            "displayFolder": "07   Card details",
+            "description": "in peak hours",
+            "lineageTag": "46203d8d-510d-5d34-88e8-d544cb3d3206",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 2-2",
+            "expression": "IF(ISBLANK([Mean fare]), \"—\", FORMAT([Mean fare], \"$#,0.00\") & \" mean fare\")",
+            "displayFolder": "07   Card details",
+            "description": "mean fare",
+            "lineageTag": "8cd10f3e-0a71-5ab0-a18c-55cb0038c179",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 2-3",
+            "expression": "IF(ISBLANK([Trip miles]), \"—\", FORMAT([Trip miles], \"#,0\") & \" total miles\")",
+            "displayFolder": "07   Card details",
+            "description": "total miles",
+            "lineageTag": "8b415867-c996-5cc1-872f-32b70658115e",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 2-4",
+            "expression": "IF(ISBLANK([Passenger completeness]), \"—\", FORMAT([Passenger completeness], \"0.0%\") & \" with passenger data\")",
+            "displayFolder": "07   Card details",
+            "description": "with passenger data",
+            "lineageTag": "7092d07b-5fde-5710-92ae-e761ec885f72",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 3-1",
+            "expression": "IF(ISBLANK([Zone pairs]), \"—\", FORMAT([Zone pairs], \"#,0\") & \" distinct pairs\")",
+            "displayFolder": "07   Card details",
+            "description": "distinct pairs",
+            "lineageTag": "e876eb8a-984a-5de8-8cb1-a0bd857b4338",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 3-2",
+            "expression": "IF(ISBLANK([Mean minutes]), \"—\", FORMAT([Mean minutes], \"0.00\") & \" minutes per trip\")",
+            "displayFolder": "07   Card details",
+            "description": "minutes per trip",
+            "lineageTag": "8171b0d8-3fba-5cd3-b6c2-ce3c8ac4656b",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 3-3",
+            "expression": "IF(ISBLANK([Mean miles]), \"—\", FORMAT([Mean miles], \"0.00\") & \" miles per trip\")",
+            "displayFolder": "07   Card details",
+            "description": "miles per trip",
+            "lineageTag": "a913a0bc-bf22-5100-a2a8-6227f13f5337",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 3-4",
+            "expression": "IF(ISBLANK([Mean tip]), \"—\", FORMAT([Mean tip], \"$#,0.00\") & \" mean tip\")",
+            "displayFolder": "07   Card details",
+            "description": "mean tip",
+            "lineageTag": "76eac8b6-5873-5001-8733-f664fdca3073",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 6-1",
+            "expression": "IF(ISBLANK([Mean amount]), \"—\", FORMAT([Mean amount], \"$#,0.00\") & \" baseline mean\")",
+            "displayFolder": "07   Card details",
+            "description": "baseline mean",
+            "lineageTag": "e08c15ef-2bd2-5038-87d4-8c9746dc81e0",
+            "isHidden": true
+          }
+        ]
+      },
+      {
+        "name": "fact_traffic",
+        "columns": [
+          {
+            "name": "date_key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "lineageTag": "7a203501-a88a-46c5-a134-e8ac000df6bf",
+            "isHidden": true
+          },
+          {
+            "name": "time_key",
+            "dataType": "int64",
+            "sourceColumn": "time_key",
+            "summarizeBy": "none",
+            "lineageTag": "46ad90c9-912b-4955-ac99-9e6e8c04ddef",
+            "isHidden": true
+          },
+          {
+            "name": "road_link_key",
+            "dataType": "string",
+            "sourceColumn": "road_link_key",
+            "summarizeBy": "none",
+            "lineageTag": "aa6f233f-3f9c-4dbe-a845-21cfc052e7a5",
+            "isHidden": true
+          },
+          {
+            "name": "observation_time",
+            "dataType": "dateTime",
+            "sourceColumn": "observation_time",
+            "summarizeBy": "none",
+            "lineageTag": "67f45289-ddcc-4f1d-a9b8-550e34eab2f6",
+            "formatString": "dd MMM yyyy HH:mm:ss"
+          },
+          {
+            "name": "speed_mph",
+            "dataType": "double",
+            "sourceColumn": "speed_mph",
+            "summarizeBy": "none",
+            "lineageTag": "29ac5000-11fe-4028-a8b1-80d4a0a8afec"
+          },
+          {
+            "name": "speed_kmh",
+            "dataType": "double",
+            "sourceColumn": "speed_kmh",
+            "summarizeBy": "none",
+            "lineageTag": "f9de0537-bb90-48c6-ab77-b1e9c1f2c741"
+          },
+          {
+            "name": "travel_time_seconds",
+            "dataType": "double",
+            "sourceColumn": "travel_time_seconds",
+            "summarizeBy": "none",
+            "lineageTag": "4638266a-6751-4bd7-9453-a514cd4e0df2"
+          },
+          {
+            "name": "is_zero_speed",
+            "dataType": "boolean",
+            "sourceColumn": "is_zero_speed",
+            "summarizeBy": "none",
+            "lineageTag": "47204779-6929-42cb-9c1f-2b48d118e049"
+          },
+          {
+            "name": "observation_count",
+            "dataType": "int64",
+            "sourceColumn": "observation_count",
+            "summarizeBy": "none",
+            "lineageTag": "e2606fbf-e5ef-4a7a-92b5-ac96cf717914",
+            "isHidden": true
+          },
+          {
+            "name": "Observed hour",
+            "type": "calculated",
+            "dataType": "string",
+            "expression": "FORMAT(fact_traffic[time_key], \"00\") & \":00\"",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "288ecd15-5ef5-4212-836d-e195fc516211",
+        "partitions": [
+          {
+            "name": "fact_traffic",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = DatabricksMultiCloud.Catalogs(ServerHostname, WarehouseHttpPath, [Catalog=null, Database=null, QueryTags=null, EnableAutomaticProxyDiscovery=null, Implementation=\"2.0\", Protocol=null]),",
+                "    workspace_Database = Source{[Name=\"workspace\",Kind=\"Database\"]}[Data],",
+                "    smartcity_gold_Schema = workspace_Database{[Name=\"smartcity_gold\",Kind=\"Schema\"]}[Data],",
+                "    fact_traffic_Table = smartcity_gold_Schema{[Name=\"fact_traffic\",Kind=\"Table\"]}[Data]",
+                "in",
+                "    fact_traffic_Table"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Readings",
+            "expression": "SUM(fact_traffic[observation_count])",
+            "formatString": "#,0",
+            "displayFolder": "04   Traffic sample",
+            "description": "Readings",
+            "lineageTag": "d628555c-3e1a-52fc-bd45-01ab5ef196d3"
+          },
+          {
+            "name": "Road links",
+            "expression": "DISTINCTCOUNT(fact_traffic[road_link_key])",
+            "formatString": "#,0",
+            "displayFolder": "04   Traffic sample",
+            "description": "Road links",
+            "lineageTag": "2705c72b-8be2-52b1-875c-57ca4fba27fd"
+          },
+          {
+            "name": "Mean speed",
+            "expression": "AVERAGE(fact_traffic[speed_mph])",
+            "formatString": "#,0.00",
+            "displayFolder": "04   Traffic sample",
+            "description": "Arithmetic mean of all readings in mph including zero.",
+            "lineageTag": "22c9dd08-4ae8-5457-b46d-08005643cbdf"
+          },
+          {
+            "name": "Mean travel seconds",
+            "expression": "AVERAGE(fact_traffic[travel_time_seconds])",
+            "formatString": "#,0.00",
+            "displayFolder": "04   Traffic sample",
+            "description": "Mean travel seconds",
+            "lineageTag": "458fb4b0-3b2d-5c70-a414-22c095dfcbbc"
+          },
+          {
+            "name": "Zero readings",
+            "expression": "CALCULATE([Readings], KEEPFILTERS(fact_traffic[is_zero_speed] = TRUE())) + 0",
+            "formatString": "#,0",
+            "displayFolder": "04   Traffic sample",
+            "description": "Zero readings",
+            "lineageTag": "406a58ad-b274-5b6e-af4d-9252d9c4b034"
+          },
+          {
+            "name": "Zero share",
+            "expression": "DIVIDE([Zero readings], [Readings])",
+            "formatString": "0.00%",
+            "displayFolder": "04   Traffic sample",
+            "description": "Zero share",
+            "lineageTag": "dfbf3f0e-f37a-59a9-a73e-dde30df68f47"
+          },
+          {
+            "name": "Moving speed",
+            "expression": "CALCULATE([Mean speed], KEEPFILTERS(fact_traffic[speed_mph] > 0))",
+            "formatString": "#,0.00",
+            "displayFolder": "04   Traffic sample",
+            "description": "Moving speed",
+            "lineageTag": "46517525-5cc4-5e61-b7f3-71581992a468"
+          },
+          {
+            "name": "Detail 5-1",
+            "expression": "IF(ISBLANK([Zero readings]), \"—\", FORMAT([Zero readings], \"#,0\") & \" zero readings\")",
+            "displayFolder": "07   Card details",
+            "description": "zero readings",
+            "lineageTag": "03a0b82e-008c-57f9-8640-5901ad90665c",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 5-2",
+            "expression": "IF(ISBLANK([Mean travel seconds]), \"—\", FORMAT([Mean travel seconds], \"0.0\") & \" mean travel seconds\")",
+            "displayFolder": "07   Card details",
+            "description": "mean travel seconds",
+            "lineageTag": "a34fb998-8bc7-5e66-bf83-710c5f321cba",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 5-3",
+            "expression": "IF(ISBLANK([Moving speed]), \"—\", FORMAT([Moving speed], \"0.00\") & \" mph above zero only\")",
+            "displayFolder": "07   Card details",
+            "description": "mph above zero only",
+            "lineageTag": "5ee853d4-1510-569e-beab-3c2a653ce4d2",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 5-4",
+            "expression": "IF(ISBLANK([Zero readings]), \"—\", FORMAT([Zero readings], \"#,0\") & \" readings at zero mph\")",
+            "displayFolder": "07   Card details",
+            "description": "readings at zero mph",
+            "lineageTag": "7e2ef6a8-feca-511f-90fd-cbcede7e9db6",
+            "isHidden": true
+          }
+        ]
+      },
+      {
+        "name": "dim_dropoff_zone",
+        "columns": [
+          {
+            "name": "zone_key",
+            "dataType": "int64",
+            "sourceColumn": "zone_key",
+            "summarizeBy": "none",
+            "lineageTag": "3c6a7552-05fc-549a-931f-32dd2366d607",
+            "isHidden": true
+          },
+          {
+            "name": "zone_name",
+            "dataType": "string",
+            "sourceColumn": "zone_name",
+            "summarizeBy": "none",
+            "lineageTag": "bf6b1cf9-aaf8-5e39-bc6a-5044bb6ed9d5"
+          },
+          {
+            "name": "borough",
+            "dataType": "string",
+            "sourceColumn": "borough",
+            "summarizeBy": "none",
+            "lineageTag": "a10a2a2b-1a20-5a47-8f0c-f839f0b387ef"
+          },
+          {
+            "name": "service_zone",
+            "dataType": "string",
+            "sourceColumn": "service_zone",
+            "summarizeBy": "none",
+            "lineageTag": "974323e3-776e-598e-821a-d8e920742df8"
+          },
+          {
+            "name": "is_special_zone",
+            "dataType": "boolean",
+            "sourceColumn": "is_special_zone",
+            "summarizeBy": "none",
+            "lineageTag": "70ae139b-99b0-5bb7-8e0e-e2a4ffde1437"
+          },
+          {
+            "name": "Zone label",
+            "sourceColumn": "Zone label",
+            "dataType": "string",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "09151f7f-b974-4c99-9fba-d20f9f951657",
+        "partitions": [
+          {
+            "name": "dim_dropoff_zone",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Zones = Table.RemoveColumns(dim_pickup_zone, {\"Zone label\"}),",
+                "    Label = Table.AddColumn(Zones, \"Zone label\", each [zone_name] & \"  ·  \" & Text.PadStart(Text.From([zone_key]), 3, \"0\"), type text)",
+                "in",
+                "    Label"
+              ]
+            }
+          }
+        ]
+      },
+      {
+        "name": "Demand scenario",
+        "columns": [
+          {
+            "name": "Change",
+            "dataType": "int64",
+            "sourceColumn": "Change",
+            "summarizeBy": "none",
+            "isHidden": true
+          },
+          {
+            "name": "Scenario",
+            "dataType": "string",
+            "sourceColumn": "Scenario",
+            "sortByColumn": "Change",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "16e27d8a-ee5a-51a7-b080-3823ec38c9f0",
+        "partitions": [
+          {
+            "name": "Demand scenario",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "#table(type table [Change = Int64.Type, Scenario = text], {{-20,\"-20%\"},{-10,\"-10%\"},{0,\"0%\"},{10,\"+10%\"},{20,\"+20%\"}})"
+              ]
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Demand change",
+            "expression": "DIVIDE(SELECTEDVALUE('Demand scenario'[Change], 0), 100)",
+            "formatString": "+0%;-0%;0%",
+            "displayFolder": "05   Scenario",
+            "description": "One demand change at a time. No selection defaults to zero.",
+            "lineageTag": "8ba0e5ec-da3c-55af-bde0-58b00adc9b87"
+          },
+          {
+            "name": "Scenario trips",
+            "expression": "ROUND([Trips] * (1 + [Demand change]), 0)",
+            "formatString": "#,0",
+            "displayFolder": "05   Scenario",
+            "description": "Scenario trips",
+            "lineageTag": "deb8ad93-3bae-5c05-a519-c8559192d7dc"
+          },
+          {
+            "name": "Trip difference",
+            "expression": "[Scenario trips] - [Trips]",
+            "formatString": "+#,0;-#,0;0",
+            "displayFolder": "05   Scenario",
+            "description": "Trip difference",
+            "lineageTag": "23966937-28af-51f2-b8a9-6183326f7274"
+          },
+          {
+            "name": "Scenario amount",
+            "expression": "[Trip amount] * (1 + [Demand change])",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "05   Scenario",
+            "description": "Constant average amount per trip. Scales observed dollars before rounding trip counts.",
+            "lineageTag": "12960d90-c54d-506e-9498-9cb7a52087ff"
+          },
+          {
+            "name": "Amount difference",
+            "expression": "[Scenario amount] - [Trip amount]",
+            "formatString": "\"$\"#,0.00;(\"$\"#,0.00);\"$\"0.00",
+            "displayFolder": "05   Scenario",
+            "description": "Amount difference",
+            "lineageTag": "95d5a244-dae9-5daa-a0c9-03dc501ac322"
+          },
+          {
+            "name": "Scenario miles",
+            "expression": "[Trip miles] * (1 + [Demand change])",
+            "formatString": "#,0.00",
+            "displayFolder": "05   Scenario",
+            "description": "Scenario miles",
+            "lineageTag": "22b43a96-2338-59e7-86b8-45717a7b4631"
+          },
+          {
+            "name": "Detail 6-2",
+            "expression": "IF(ISBLANK([Demand change]), \"—\", FORMAT([Demand change], \"+0%;-0%;0%\") & \" demand change\")",
+            "displayFolder": "07   Card details",
+            "description": "demand change",
+            "lineageTag": "28fc88a6-c060-5ab9-9fbe-f90f9a8dfcd2",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 6-3",
+            "expression": "IF(ISBLANK([Scenario miles]), \"—\", FORMAT([Scenario miles], \"#,0\") & \" scenario miles\")",
+            "displayFolder": "07   Card details",
+            "description": "scenario miles",
+            "lineageTag": "39ca9345-6d20-5083-98ee-a25fc65c4b1e",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 6-4",
+            "expression": "IF(ISBLANK([Scenario amount]), \"—\", FORMAT([Scenario amount], \"$#,0\") & \" scenario total\")",
+            "displayFolder": "07   Card details",
+            "description": "scenario total",
+            "lineageTag": "1c884af4-d73b-50b2-a0a2-1dc955c2f990",
+            "isHidden": true
+          }
+        ]
+      },
+      {
+        "name": "Metric selector",
+        "columns": [
+          {
+            "name": "Metric",
+            "dataType": "string",
+            "sourceColumn": "Metric",
+            "summarizeBy": "none"
+          }
+        ],
+        "lineageTag": "bfcaef63-aa39-52d1-8d35-b3b0278e69be",
+        "partitions": [
+          {
+            "name": "Metric selector",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": "#table(type table [Metric = text], {{\"Taxi trips\"},{\"Crashes\"},{\"People injured\"},{\"Injury crashes\"}})"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Metric name",
+            "expression": "SELECTEDVALUE('Metric selector'[Metric], \"Taxi trips\")",
+            "displayFolder": "06   Explorer",
+            "description": "Metric name",
+            "lineageTag": "e6c36ccb-009e-5df5-acb8-78dbb60757c4"
+          },
+          {
+            "name": "Selected count",
+            "expression": "SWITCH([Metric name], \"Crashes\", [Crashes], \"People injured\", [People injured], \"Injury crashes\", [Injury crashes], [Trips])",
+            "formatString": "#,0",
+            "displayFolder": "06   Explorer",
+            "description": "Selected count",
+            "lineageTag": "93588f8a-e895-5693-9073-067eebfbb233"
+          },
+          {
+            "name": "Daily benchmark",
+            "expression": "AVERAGEX(ALLSELECTED(dim_date[day_of_month]), [Selected count])",
+            "formatString": "#,0.00",
+            "displayFolder": "06   Explorer",
+            "description": "Arithmetic mean of daily totals over selected days with records.",
+            "lineageTag": "83318e2a-4a5a-59e9-b509-270329190931"
+          },
+          {
+            "name": "Busiest date",
+            "expression": "VAR DaysWithData = FILTER(ADDCOLUMNS(VALUES(dim_date[full_date]), \"@N\", [Selected count]), NOT ISBLANK([@N]))\nVAR Winner = TOPN(1, DaysWithData, [@N], DESC, dim_date[full_date], ASC)\nRETURN IF(ISEMPTY(Winner), BLANK(), FORMAT(MAXX(Winner, dim_date[full_date]), \"dd MMM\"))",
+            "displayFolder": "06   Explorer",
+            "description": "Busiest date",
+            "lineageTag": "854f0908-daed-50a9-b5be-cf5aae9c5fc4"
+          },
+          {
+            "name": "Busiest hour",
+            "expression": "VAR HoursWithData = FILTER(ADDCOLUMNS(VALUES(dim_time[hour_label]), \"@N\", [Selected count]), NOT ISBLANK([@N]))\nVAR Winner = TOPN(1, HoursWithData, [@N], DESC, dim_time[hour_label], ASC)\nRETURN CONCATENATEX(Winner, dim_time[hour_label], \"\")",
+            "displayFolder": "06   Explorer",
+            "description": "Busiest hour",
+            "lineageTag": "4aa56351-7db9-50bb-917e-118268dce1d5"
+          },
+          {
+            "name": "Peak date count",
+            "expression": "MAXX(VALUES(dim_date[full_date]), [Selected count])",
+            "formatString": "#,0",
+            "displayFolder": "06   Explorer",
+            "description": "Peak date count",
+            "lineageTag": "b1020d2f-aaad-5d49-a1d5-2e37670f0ce2"
+          },
+          {
+            "name": "Peak hour count",
+            "expression": "MAXX(VALUES(dim_time[hour_label]), [Selected count])",
+            "formatString": "#,0",
+            "displayFolder": "06   Explorer",
+            "description": "Peak hour count",
+            "lineageTag": "f9710629-4100-5afb-ad28-595cfaa41fe6"
+          },
+          {
+            "name": "Hour share",
+            "expression": "DIVIDE([Selected count], CALCULATE([Selected count], ALLSELECTED(dim_time[hour_label])))",
+            "formatString": "0.00%",
+            "displayFolder": "06   Explorer",
+            "description": "Hour share",
+            "lineageTag": "f584a9a1-f047-5b0e-ab5c-c97886bb258f"
+          },
+          {
+            "name": "Days with records",
+            "expression": "COUNTROWS(FILTER(VALUES(dim_date[full_date]), NOT ISBLANK([Selected count])))",
+            "formatString": "#,0",
+            "displayFolder": "06   Explorer",
+            "description": "Days with records",
+            "lineageTag": "1caa756e-7d99-5a4f-aba9-1cf017e1136d"
+          },
+          {
+            "name": "Detail 7-1",
+            "expression": "[Metric name]",
+            "displayFolder": "07   Card details",
+            "description": "Name of the selected metric",
+            "lineageTag": "381ead86-a7cf-5d52-b732-160358a15cdf",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 7-2",
+            "expression": "IF(ISBLANK([Days with records]), \"—\", FORMAT([Days with records], \"#,0\") & \" days with data\")",
+            "displayFolder": "07   Card details",
+            "description": "days with data",
+            "lineageTag": "3747bda7-ada7-5fa6-a65f-cc137af5c484",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 7-3",
+            "expression": "IF(ISBLANK([Peak date count]), \"—\", FORMAT([Peak date count], \"#,0\") & \" on that date\")",
+            "displayFolder": "07   Card details",
+            "description": "on that date",
+            "lineageTag": "98c7efa2-9391-5a8e-a09f-58c0aaa0a076",
+            "isHidden": true
+          },
+          {
+            "name": "Detail 7-4",
+            "expression": "IF(ISBLANK([Peak hour count]), \"—\", FORMAT([Peak hour count], \"#,0\") & \" in that hour\")",
+            "displayFolder": "07   Card details",
+            "description": "in that hour",
+            "lineageTag": "80098ae0-d66b-5133-80d8-fb38eea0d4e0",
+            "isHidden": true
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "c889adf3-1d20-55a6-abb2-6828d89f0a0d",
+        "fromTable": "fact_collisions",
+        "fromColumn": "borough_key",
+        "toTable": "dim_borough",
+        "toColumn": "borough_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "bb4d4e92-6ad3-54eb-a579-c2aae62784f7",
+        "fromTable": "fact_collisions",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "994d2f8a-4d38-5a24-a94c-af00cef99981",
+        "fromTable": "fact_taxi_trips",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "7622138e-e650-5b1b-b168-790c59972b37",
+        "fromTable": "fact_traffic",
+        "fromColumn": "date_key",
+        "toTable": "dim_date",
+        "toColumn": "date_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "29efd8c3-1d45-53f1-8585-01e638091c13",
+        "fromTable": "fact_traffic",
+        "fromColumn": "road_link_key",
+        "toTable": "dim_road_link",
+        "toColumn": "road_link_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "faf3e2ad-9bff-5a58-848f-d64b18334414",
+        "fromTable": "fact_collisions",
+        "fromColumn": "time_key",
+        "toTable": "dim_time",
+        "toColumn": "time_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "3951403f-1e0e-5377-8b9b-1d1622914223",
+        "fromTable": "fact_taxi_trips",
+        "fromColumn": "time_key",
+        "toTable": "dim_time",
+        "toColumn": "time_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "ae3378c1-d3dc-54ea-a38c-44b95d4ebc46",
+        "fromTable": "fact_traffic",
+        "fromColumn": "time_key",
+        "toTable": "dim_time",
+        "toColumn": "time_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "dfa01650-da46-50d6-a183-eee59137a3aa",
+        "fromTable": "fact_taxi_trips",
+        "fromColumn": "pickup_zone_key",
+        "toTable": "dim_pickup_zone",
+        "toColumn": "zone_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      },
+      {
+        "name": "b632bacc-c22b-5ba6-a5c7-42e5fb1d448b",
+        "fromTable": "fact_taxi_trips",
+        "fromColumn": "dropoff_zone_key",
+        "toTable": "dim_dropoff_zone",
+        "toColumn": "zone_key",
+        "fromCardinality": "many",
+        "toCardinality": "one",
+        "crossFilteringBehavior": "oneDirection",
+        "isActive": true
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "0"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"ServerHostname\", \"WarehouseHttpPath\", \"dim_borough\", \"dim_date\", \"dim_road_link\", \"dim_time\", \"dim_pickup_zone\", \"fact_collisions\", \"fact_taxi_trips\", \"fact_traffic\", \"dim_dropoff_zone\", \"Demand scenario\", \"Metric selector\"]"
+      }
+    ],
+    "expressions": [
+      {
+        "name": "ServerHostname",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      },
+      {
+        "name": "WarehouseHttpPath",
+        "kind": "m",
+        "expression": "\"\" meta [IsParameterQuery=true, Type=\"Text\", IsParameterQueryRequired=true]"
+      }
+    ]
+  }
+}

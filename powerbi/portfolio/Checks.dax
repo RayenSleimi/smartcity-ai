@@ -1,0 +1,29 @@
+// Run in Power BI Desktop DAX Query View after refreshing the project.
+EVALUATE
+ROW (
+    "Trips", [Trips],
+    "Recorded USD", ROUND ( [Trip amount], 2 ),
+    "Crashes", [Crashes],
+    "Injured", [People injured],
+    "Killed", [People killed],
+    "Readings", [Readings],
+    "Mean mph", ROUND ( [Mean speed], 2 ),
+    "Zero readings", [Zero readings],
+    "JFK to Times Square", CALCULATE ( [Trips], dim_pickup_zone[zone_key] = 132, dim_dropoff_zone[zone_key] = 230 ),
+    "Brooklyn crashes", CALCULATE ( [Crashes], dim_borough[borough_name] = "BROOKLYN" ),
+    "Scenario +10%", CALCULATE ( [Scenario trips], 'Demand scenario'[Change] = 10 ),
+    "Peak crash date", CALCULATE ( [Busiest date], 'Metric selector'[Metric] = "Crashes" )
+)
+EVALUATE
+UNION (
+    ROW ( "Relationship", "fact_collisions.borough_key to dim_borough.borough_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_collisions[borough_key] ), DISTINCT ( dim_borough[borough_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_collisions.date_key to dim_date.date_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_collisions[date_key] ), DISTINCT ( dim_date[date_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_taxi_trips.date_key to dim_date.date_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_taxi_trips[date_key] ), DISTINCT ( dim_date[date_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_traffic.date_key to dim_date.date_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_traffic[date_key] ), DISTINCT ( dim_date[date_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_traffic.road_link_key to dim_road_link.road_link_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_traffic[road_link_key] ), DISTINCT ( dim_road_link[road_link_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_collisions.time_key to dim_time.time_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_collisions[time_key] ), DISTINCT ( dim_time[time_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_taxi_trips.time_key to dim_time.time_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_taxi_trips[time_key] ), DISTINCT ( dim_time[time_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_traffic.time_key to dim_time.time_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_traffic[time_key] ), DISTINCT ( dim_time[time_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_taxi_trips.pickup_zone_key to dim_pickup_zone.zone_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_taxi_trips[pickup_zone_key] ), DISTINCT ( dim_pickup_zone[zone_key] ) ) ) + 0 ),
+    ROW ( "Relationship", "fact_taxi_trips.dropoff_zone_key to dim_dropoff_zone.zone_key", "Unmatched keys", COUNTROWS ( EXCEPT ( DISTINCT ( fact_taxi_trips[dropoff_zone_key] ), DISTINCT ( dim_dropoff_zone[zone_key] ) ) ) + 0 )
+)

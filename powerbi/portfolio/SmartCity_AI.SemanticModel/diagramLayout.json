@@ -1,0 +1,392 @@
+{
+  "version": "1.1.0",
+  "diagrams": [
+    {
+      "ordinal": 0,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 510,
+            "y": 8
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "45569163-1a29-45cf-a64d-8d2670121368",
+          "size": {
+            "height": 275,
+            "width": 252
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 510,
+            "y": 765
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "a6a98753-2f90-4675-af1f-8117510c6088",
+          "size": {
+            "height": 240,
+            "width": 252
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 140,
+            "y": 350
+          },
+          "nodeIndex": "fact_taxi_trips",
+          "nodeLineageTag": "25bec851-9edc-4a29-9b9b-9dcccb9abb33",
+          "size": {
+            "height": 340,
+            "width": 252
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 510,
+            "y": 350
+          },
+          "nodeIndex": "fact_traffic",
+          "nodeLineageTag": "288ecd15-5ef5-4212-836d-e195fc516211",
+          "size": {
+            "height": 340,
+            "width": 252
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 880,
+            "y": 350
+          },
+          "nodeIndex": "fact_collisions",
+          "nodeLineageTag": "90c6c8ff-0517-4868-869f-d09a5a466cc4",
+          "size": {
+            "height": 340,
+            "width": 252
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 50
+          },
+          "nodeIndex": "dim_pickup_zone",
+          "nodeLineageTag": "b6ce1970-6262-4fb4-8d9e-63045024cca0",
+          "size": {
+            "height": 208,
+            "width": 252
+          },
+          "zIndex": 5
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 780
+          },
+          "nodeIndex": "dim_dropoff_zone",
+          "nodeLineageTag": "09151f7f-b974-4c99-9fba-d20f9f951657",
+          "size": {
+            "height": 210,
+            "width": 252
+          },
+          "zIndex": 6
+        },
+        {
+          "location": {
+            "x": 880,
+            "y": 35
+          },
+          "nodeIndex": "dim_road_link",
+          "nodeLineageTag": "496915d2-881f-4471-a94a-eaf498965250",
+          "size": {
+            "height": 184,
+            "width": 252
+          },
+          "zIndex": 7
+        },
+        {
+          "location": {
+            "x": 880,
+            "y": 810
+          },
+          "nodeIndex": "dim_borough",
+          "nodeLineageTag": "039937d5-accb-44be-8822-7e399d61fa67",
+          "size": {
+            "height": 165,
+            "width": 252
+          },
+          "zIndex": 8
+        },
+        {
+          "location": {
+            "x": 1220,
+            "y": 290
+          },
+          "nodeIndex": "Demand scenario",
+          "nodeLineageTag": "16e27d8a-ee5a-51a7-b080-3823ec38c9f0",
+          "size": {
+            "height": 215,
+            "width": 252
+          },
+          "zIndex": 9
+        },
+        {
+          "location": {
+            "x": 1220,
+            "y": 555
+          },
+          "nodeIndex": "Metric selector",
+          "nodeLineageTag": "bfcaef63-aa39-52d1-8d35-b3b0278e69be",
+          "size": {
+            "height": 230,
+            "width": 252
+          },
+          "zIndex": 10
+        }
+      ],
+      "name": "All tables",
+      "zoomValue": 51,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 1,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 388,
+            "y": 180
+          },
+          "nodeIndex": "fact_taxi_trips",
+          "nodeLineageTag": "25bec851-9edc-4a29-9b9b-9dcccb9abb33",
+          "size": {
+            "height": 465,
+            "width": 252
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 15
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "45569163-1a29-45cf-a64d-8d2670121368",
+          "size": {
+            "height": 370,
+            "width": 252
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 20,
+            "y": 465
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "a6a98753-2f90-4675-af1f-8117510c6088",
+          "size": {
+            "height": 225,
+            "width": 252
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 770,
+            "y": 70
+          },
+          "nodeIndex": "dim_pickup_zone",
+          "nodeLineageTag": "b6ce1970-6262-4fb4-8d9e-63045024cca0",
+          "size": {
+            "height": 230,
+            "width": 252
+          },
+          "zIndex": 3
+        },
+        {
+          "location": {
+            "x": 770,
+            "y": 385
+          },
+          "nodeIndex": "dim_dropoff_zone",
+          "nodeLineageTag": "09151f7f-b974-4c99-9fba-d20f9f951657",
+          "size": {
+            "height": 230,
+            "width": 252
+          },
+          "zIndex": 4
+        },
+        {
+          "location": {
+            "x": 1130,
+            "y": 210
+          },
+          "nodeIndex": "Demand scenario",
+          "nodeLineageTag": "16e27d8a-ee5a-51a7-b080-3823ec38c9f0",
+          "size": {
+            "height": 235,
+            "width": 252
+          },
+          "zIndex": 5
+        }
+      ],
+      "name": "Taxi trips",
+      "zoomValue": 68,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 2,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420,
+            "y": 130
+          },
+          "nodeIndex": "fact_collisions",
+          "nodeLineageTag": "90c6c8ff-0517-4868-869f-d09a5a466cc4",
+          "size": {
+            "height": 510,
+            "width": 252
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 15,
+            "y": 10
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "45569163-1a29-45cf-a64d-8d2670121368",
+          "size": {
+            "height": 355,
+            "width": 252
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 15,
+            "y": 460
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "a6a98753-2f90-4675-af1f-8117510c6088",
+          "size": {
+            "height": 220,
+            "width": 252
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 810,
+            "y": 247
+          },
+          "nodeIndex": "dim_borough",
+          "nodeLineageTag": "039937d5-accb-44be-8822-7e399d61fa67",
+          "size": {
+            "height": 170,
+            "width": 252
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Road safety",
+      "zoomValue": 74,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    },
+    {
+      "ordinal": 3,
+      "scrollPosition": {
+        "x": 0,
+        "y": 0
+      },
+      "nodes": [
+        {
+          "location": {
+            "x": 420,
+            "y": 140
+          },
+          "nodeIndex": "fact_traffic",
+          "nodeLineageTag": "288ecd15-5ef5-4212-836d-e195fc516211",
+          "size": {
+            "height": 440,
+            "width": 252
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 15,
+            "y": 10
+          },
+          "nodeIndex": "dim_date",
+          "nodeLineageTag": "45569163-1a29-45cf-a64d-8d2670121368",
+          "size": {
+            "height": 355,
+            "width": 252
+          },
+          "zIndex": 1
+        },
+        {
+          "location": {
+            "x": 15,
+            "y": 460
+          },
+          "nodeIndex": "dim_time",
+          "nodeLineageTag": "a6a98753-2f90-4675-af1f-8117510c6088",
+          "size": {
+            "height": 220,
+            "width": 252
+          },
+          "zIndex": 2
+        },
+        {
+          "location": {
+            "x": 810,
+            "y": 247
+          },
+          "nodeIndex": "dim_road_link",
+          "nodeLineageTag": "496915d2-881f-4471-a94a-eaf498965250",
+          "size": {
+            "height": 180,
+            "width": 252
+          },
+          "zIndex": 3
+        }
+      ],
+      "name": "Traffic sample",
+      "zoomValue": 74,
+      "pinKeyFieldsToTop": true,
+      "showExtraHeaderInfo": false,
+      "hideKeyFieldsWhenCollapsed": false,
+      "tablesLocked": false
+    }
+  ],
+  "selectedDiagram": "All tables",
+  "defaultDiagram": "All tables"
+}

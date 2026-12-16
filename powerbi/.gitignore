@@ -1,0 +1,9 @@
+# Local working model, warehouse connection settings and imported data
+/SmartCity_AI.pbip
+/SmartCity_AI.Report/
+/SmartCity_AI.SemanticModel/
+*.pbix
+*.pbit
+*.abf
+**/.pbi/
+*.pbix.tmp
