@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="1128" viewBox="0 0 1560 1128" role="img" aria-labelledby="title desc">
+<title id="title">SmartCity AI · Gold warehouse</title>
+<desc id="desc">Five dimensions connect to three facts through ten one-to-many relationships. Date and hour apply to all three facts. Pickup and drop-off refer to the same zone table. Road links apply to traffic and boroughs apply to crashes.</desc>
+<rect x="0" y="0" width="1560" height="1128" rx="0" fill="#f3f6fa" stroke="none" stroke-width="1.5"/>
+<rect x="0" y="0" width="1560" height="140" rx="0" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<text x="54" y="43" fill="#7cdbce" font-size="17" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="2">SMARTCITY AI    /    NYC MOBILITY    /    JANUARY 2025</text>
+<text x="52" y="103" fill="#ffffff" font-size="48" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Gold warehouse</text>
+<text x="1506" y="56" fill="#ffffff" font-size="22" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="end" letter-spacing="0">workspace.smartcity_gold</text>
+<text x="1506" y="99" fill="#cddce9" font-size="21" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">5 dimensions    /    3 fact tables    /    10 relationships</text>
+<rect x="54" y="172" width="700" height="110" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<rect x="74" y="193" width="5" height="67" rx="2" fill="#006f68" stroke="none" stroke-width="1.5"/>
+<text x="97" y="215" fill="#006f68" font-size="26" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dim_date</text>
+<text x="97" y="253" fill="#40586f" font-size="20" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Calendar days in 2025</text>
+<text x="729" y="215" fill="#006f68" font-size="21" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">365 rows</text>
+<text x="729" y="253" fill="#10283e" font-size="19" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="end" letter-spacing="0">PK   date_key</text>
+<rect x="806" y="172" width="700" height="110" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<rect x="826" y="193" width="5" height="67" rx="2" fill="#2353b1" stroke="none" stroke-width="1.5"/>
+<text x="849" y="215" fill="#2353b1" font-size="26" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dim_time</text>
+<text x="849" y="253" fill="#40586f" font-size="20" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Hours of the day, 00–23</text>
+<text x="1481" y="215" fill="#2353b1" font-size="21" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">24 rows</text>
+<text x="1481" y="253" fill="#10283e" font-size="19" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="end" letter-spacing="0">PK   time_key</text>
+<rect x="54" y="417" width="456" height="376" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<rect x="552" y="417" width="456" height="376" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<rect x="1050" y="417" width="456" height="376" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<path d="M403 282 V319" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M394 292 h18" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 319 H1196" fill="none" stroke="#f3f6fa" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 319 H1196" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M200 319 V416" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M191 416 l9 -14 l9 14" fill="none" stroke="#006f68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M698 319 V416" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M689 416 l9 -14 l9 14" fill="none" stroke="#006f68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1196 319 V416" fill="none" stroke="#006f68" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1187 416 l9 -14 l9 14" fill="none" stroke="#006f68" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="403" cy="319" r="5" fill="#006f68"/>
+<circle cx="698" cy="319" r="5" fill="#006f68"/>
+<text x="1280" y="325" fill="#006f68" font-size="18" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">date_key</text>
+<path d="M1250 282 V372" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1241 292 h18" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364 372 H1360" fill="none" stroke="#f3f6fa" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364 372 H1360" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M364 372 V416" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M355 416 l9 -14 l9 14" fill="none" stroke="#2353b1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M862 372 V416" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M853 416 l9 -14 l9 14" fill="none" stroke="#2353b1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1360 372 V416" fill="none" stroke="#2353b1" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1351 416 l9 -14 l9 14" fill="none" stroke="#2353b1" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="1250" cy="372" r="5" fill="#2353b1"/>
+<circle cx="862" cy="372" r="5" fill="#2353b1"/>
+<text x="344" y="378" fill="#2353b1" font-size="18" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="end" letter-spacing="0">time_key</text>
+<rect x="54" y="417" width="456" height="104" rx="12" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<rect x="54" y="468" width="456" height="52" rx="0" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<text x="74" y="459" fill="#ffffff" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">fact_taxi_trips</text>
+<text x="74" y="495" fill="#d9e7f1" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">One row per taxi trip</text>
+<text x="488" y="459" fill="#ffbd63" font-size="20" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">3,356,011</text>
+<text x="77" y="558" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="124" y="558" fill="#006f68" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">date_key</text>
+<text x="77" y="591" fill="#2353b1" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="124" y="591" fill="#2353b1" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">time_key</text>
+<text x="77" y="624" fill="#40586f" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="124" y="624" fill="#40586f" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">pickup_zone_key</text>
+<text x="77" y="657" fill="#40586f" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="124" y="657" fill="#40586f" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dropoff_zone_key</text>
+<path d="M76 680 h412" fill="none" stroke="#c4d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="76" y="708" fill="#40586f" font-size="14" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="1.8">SELECTED FIELDS</text>
+<text x="76" y="739" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Distance, duration, passenger count</text>
+<text x="76" y="768" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Fare, tips, total amount, trip count</text>
+<rect x="552" y="417" width="456" height="104" rx="12" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<rect x="552" y="468" width="456" height="52" rx="0" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<text x="572" y="459" fill="#ffffff" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">fact_traffic</text>
+<text x="572" y="495" fill="#d9e7f1" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">One row per road-link observation</text>
+<text x="986" y="459" fill="#ffbd63" font-size="20" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">5,000</text>
+<text x="575" y="558" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="622" y="558" fill="#006f68" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">date_key</text>
+<text x="575" y="591" fill="#2353b1" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="622" y="591" fill="#2353b1" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">time_key</text>
+<text x="575" y="624" fill="#40586f" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="622" y="624" fill="#40586f" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">road_link_key</text>
+<path d="M574 680 h412" fill="none" stroke="#c4d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="574" y="708" fill="#40586f" font-size="14" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="1.8">SELECTED FIELDS</text>
+<text x="574" y="739" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Speed in mph and km/h, travel time</text>
+<text x="574" y="768" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Timestamp, zero-speed flag, count</text>
+<rect x="1050" y="417" width="456" height="104" rx="12" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<rect x="1050" y="468" width="456" height="52" rx="0" fill="#10283e" stroke="none" stroke-width="1.5"/>
+<text x="1070" y="459" fill="#ffffff" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">fact_collisions</text>
+<text x="1070" y="495" fill="#d9e7f1" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">One row per reported crash</text>
+<text x="1484" y="459" fill="#ffbd63" font-size="20" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">6,482</text>
+<text x="1073" y="558" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="1120" y="558" fill="#006f68" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">date_key</text>
+<text x="1073" y="591" fill="#2353b1" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="1120" y="591" fill="#2353b1" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">time_key</text>
+<text x="1073" y="624" fill="#40586f" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">FK</text>
+<text x="1120" y="624" fill="#40586f" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">borough_key</text>
+<path d="M1072 680 h412" fill="none" stroke="#c4d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1072" y="708" fill="#40586f" font-size="14" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="1.8">SELECTED FIELDS</text>
+<text x="1072" y="739" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Collision ID, injuries, deaths, count</text>
+<text x="1072" y="768" fill="#10283e" font-size="19" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Coordinates and map eligibility</text>
+<rect x="54" y="885" width="456" height="144" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<text x="74" y="926" fill="#006f68" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dim_zone</text>
+<text x="489" y="926" fill="#006f68" font-size="19" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">265 rows</text>
+<text x="74" y="966" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">PK</text>
+<text x="121" y="966" fill="#10283e" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">zone_key</text>
+<text x="74" y="1004" fill="#40586f" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Taxi zones, including two special IDs</text>
+<rect x="552" y="885" width="456" height="144" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<text x="572" y="926" fill="#006f68" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dim_road_link</text>
+<text x="987" y="926" fill="#006f68" font-size="19" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">122 rows</text>
+<text x="572" y="966" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">PK</text>
+<text x="619" y="966" fill="#10283e" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">road_link_key</text>
+<text x="572" y="1004" fill="#40586f" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Road name, borough and owner</text>
+<rect x="1050" y="885" width="456" height="144" rx="12" fill="#ffffff" stroke="#c4d3e0" stroke-width="1.5"/>
+<text x="1070" y="926" fill="#006f68" font-size="23" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">dim_borough</text>
+<text x="1485" y="926" fill="#006f68" font-size="19" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">7 rows</text>
+<text x="1070" y="966" fill="#006f68" font-size="16" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">PK</text>
+<text x="1117" y="966" fill="#10283e" font-size="20" font-weight="700" font-family="Liberation Mono, Courier New, monospace" text-anchor="start" letter-spacing="0">borough_key</text>
+<text x="1070" y="1004" fill="#40586f" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Five NYC boroughs, UNKNOWN and EWR</text>
+<path d="M130 794 V884" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 794 l9 14 l9 -14" fill="none" stroke="#40586f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M121 874 h18" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="149" y="845" fill="#40586f" font-size="17" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Pickup</text>
+<path d="M351 794 V884" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 794 l9 14 l9 -14" fill="none" stroke="#40586f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M342 874 h18" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="370" y="845" fill="#40586f" font-size="17" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Drop-off</text>
+<path d="M780 794 V884" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771 794 l9 14 l9 -14" fill="none" stroke="#40586f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M771 874 h18" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="799" y="845" fill="#40586f" font-size="17" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Road link</text>
+<path d="M1278 794 V884" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1269 794 l9 14 l9 -14" fill="none" stroke="#40586f" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M1269 874 h18" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="1297" y="845" fill="#40586f" font-size="17" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">Borough</text>
+<path d="M54 1062 H1506" fill="none" stroke="#c4d3e0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M56 1094 H133" fill="none" stroke="#40586f" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M66 1085 V1103 M133 1085 L119 1094 L133 1103" fill="none" stroke="#40586f" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="151" y="1101" fill="#10283e" font-size="18" font-weight="700" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">One to many</text>
+<text x="339" y="1101" fill="#40586f" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="start" letter-spacing="0">PK = dimension key   ·   FK = fact foreign key</text>
+<text x="1506" y="1101" fill="#40586f" font-size="18" font-weight="400" font-family="Liberation Sans, Arial, sans-serif" text-anchor="end" letter-spacing="0">Validated in Databricks  /  16 Dec 2026</text>
+</svg>
